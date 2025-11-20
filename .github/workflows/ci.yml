@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: agentforge
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 3s --health-retries 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev,all]"
+      - run: ruff check .
+      - run: python scripts/check_repo.py
+      - run: pytest
+        env:
+          AGENTFORGE_PROVIDER: fake
+          AGENTFORGE_TEST_REDIS_URL: redis://localhost:6379/0
+          AGENTFORGE_TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/agentforge
+      # every exercise must be solvable, so the reference solutions have to pass
+      - run: pytest exercises
+        env:
+          AGENTFORGE_SOLUTIONS: "1"
