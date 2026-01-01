@@ -1,0 +1,9 @@
+{"id": "leave", "question": "How many days of paid leave do full time employees get?", "reference": "24 days of paid leave per year", "relevant_sources": ["company_handbook.md"]}
+{"id": "equipment", "question": "What is the laptop and monitor equipment budget?", "reference": "2,000 USD refreshed every three years", "relevant_sources": ["company_handbook.md"]}
+{"id": "token", "question": "How do I rotate my API token?", "reference": "Open Settings, choose API Tokens and press Rotate", "relevant_sources": ["product_faq.md"]}
+{"id": "rate", "question": "What are the rate limits on the team plan?", "reference": "1,000 requests per minute", "relevant_sources": ["product_faq.md"]}
+{"id": "sso", "question": "Is SAML single sign on available?", "reference": "enterprise plan only", "relevant_sources": ["product_faq.md"]}
+{"id": "venv", "question": "How do I create a virtual environment in python?", "reference": "python -m venv .venv and activate it", "relevant_sources": ["python_notes.md"]}
+{"id": "gagarin", "question": "Who was the first human in space?", "reference": "Yuri Gagarin in 1961 aboard Vostok 1", "relevant_sources": ["space_exploration.md"]}
+{"id": "iss", "question": "How high does the International Space Station orbit?", "reference": "roughly 400 kilometres above Earth", "relevant_sources": ["space_exploration.md"]}
+{"id": "rice", "question": "How long should long grain rice cook?", "reference": "15 minutes on low heat covered", "relevant_sources": ["cooking_basics.md"]}
