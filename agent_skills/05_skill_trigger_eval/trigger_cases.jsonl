@@ -1,0 +1,14 @@
+{"prompt": "Here is the transcript of our product sync, can you write up the minutes and action items?", "expected": "meeting-notes"}
+{"prompt": "Please give me minutes for yesterday's call, I pasted the rough notes below", "expected": "meeting-notes"}
+{"prompt": "Review this pull request diff and tell me if anything looks risky", "expected": "code-review"}
+{"prompt": "Can you give me feedback on this python function before I merge it?", "expected": "code-review"}
+{"prompt": "Write a query that returns the top five customers by total orders", "expected": "sql-helper"}
+{"prompt": "My SQL query throws an error near GROUP BY, what is wrong?", "expected": "sql-helper"}
+{"prompt": "I have a csv export, what does the data look like and how many values are missing?", "expected": "csv-profiler"}
+{"prompt": "Profile this csv file for me before I analyse it", "expected": "csv-profiler"}
+{"prompt": "Draft a polite email to my manager asking for a deadline extension", "expected": "email-drafting"}
+{"prompt": "Rewrite this email so it sounds less harsh", "expected": "email-drafting"}
+{"prompt": "Write a commit message for these staged changes", "expected": "commit-message"}
+{"prompt": "Is this json valid? it fails to parse and I cannot see why", "expected": "json-validator"}
+{"prompt": "What is the capital of Australia?", "expected": null}
+{"prompt": "Tell me a joke about programmers", "expected": null}
