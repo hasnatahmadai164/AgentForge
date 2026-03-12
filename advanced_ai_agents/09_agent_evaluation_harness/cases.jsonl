@@ -1,0 +1,3 @@
+{"id": "math", "question": "What is 15% of 240?", "expected_tools": ["calculator"], "answer_contains": ["36"]}
+{"id": "convert", "question": "How many words are in the sentence 'the quick brown fox'?", "expected_tools": ["word_count"], "forbidden_tools": ["calculator"], "answer_contains": ["4"]}
+{"id": "chat", "question": "Say hello in one word.", "forbidden_tools": ["calculator", "word_count"], "max_model_calls": 1}
