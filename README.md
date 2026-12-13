@@ -1,8 +1,8 @@
 # AgentForge
 
-Hands-on projects for building agentic AI, RAG systems, MCP servers and production LLM apps in Python. Everything runs on LangChain, LangGraph and FastAPI, with OpenAI or a local Ollama model behind one switch.
+AgentForge is a collection of hands-on Python projects for learning agentic AI, RAG, MCP servers and LLM apps. They run on LangChain, LangGraph and FastAPI, and a single setting switches them between OpenAI and a local Ollama model.
 
-Built for people who want to learn by reading and running real code, not slides. There is no UI. Every project is an API you can call with curl, plus tests you can run without a key.
+It's for people who learn by reading and running code, not slides. There is no UI. Every project is an API you can call with curl, and every project has tests that run without an API key.
 
 ## What is inside
 
@@ -18,19 +18,19 @@ Built for people who want to learn by reading and running real code, not slides.
 | [agent_apps](agent_apps/) | 5 | end to end apps: research assistant, job application helper, meeting notes, data analyst, travel planner |
 | [exercises](exercises/) | 10 | practice problems with tests and reference solutions: fusion, chunking, redaction, safe math, rate limits, retries, LangGraph loops, tools, JSON parsing, metrics |
 
-All of them sit on a shared package, [`src/agentforge`](src/agentforge/), which holds the pieces you would otherwise rewrite in every project: model factory, retrieval, guardrails, tools, graph helpers, API layer and evaluation.
+All of them sit on a shared package, [`src/agentforge`](src/agentforge/). It holds the pieces you would otherwise rewrite in every project: the model factory, retrieval, guardrails, tools, graph helpers, the API layer and evaluation.
 
 ## Quick start
 
 ```bash
-git clone <your fork or clone url>
+git clone https://github.com/hasnatahmadai164/agentforge.git
 cd agentforge
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-Pick a model provider.
+Then pick a model provider.
 
 ```bash
 # OpenAI
@@ -49,11 +49,11 @@ cd rag_tutorials/01_basic_rag
 uvicorn basic_rag_api:app --reload
 ```
 
-Check your setup at any time with `agentforge info`, and see which agent tools work with your keys with `agentforge tools`.
+`agentforge info` shows your current setup, and `agentforge tools` shows which agent tools work with the keys you have.
 
 ## Practice
 
-The [exercises](exercises/) folder has ten problems with tests. Start with `pytest exercises` and make the failures go away one by one. The reference solutions sit in `exercises/solutions`, look at them after you tried.
+The [exercises](exercises/) folder has ten problems with tests. Start with `pytest exercises` and make the failures go away one by one. The reference solutions are in `exercises/solutions`. Try the problem yourself before you look.
 
 ## Tests run without a key
 
@@ -86,7 +86,7 @@ docs/               guides
 tests/              tests for the shared package
 ```
 
-Projects import from `agentforge` and from nothing else in the repo, so you can copy a single project folder out and keep working.
+Projects import from `agentforge` and from nothing else in the repo. You can copy a single project folder out and keep working.
 
 ## Docs
 
@@ -110,13 +110,13 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The compose file starts one project API and an Ollama container. Add `--profile state` to also start Redis and a Postgres with pgvector, see [shared state backends](docs/state_backends.md). More detail is in [deployment](docs/deployment.md).
+The compose file starts one project API and an Ollama container. Add `--profile state` to also start Redis and a Postgres with pgvector (see [shared state backends](docs/state_backends.md)). [Deployment](docs/deployment.md) has more detail.
 
-## Honest notes
+## Things to know
 
-- Tests prove the logic, not the quality of a real model. Run the evaluation projects against your own provider before trusting an agent.
-- The code sandbox and the file tools reduce accidents. They are not a security boundary for untrusted users, use containers for that.
-- Model behavior differs between providers. Small local models follow tool calling instructions less reliably than hosted ones.
+- The tests prove the logic, not the quality of a real model. Run the evaluation projects against your own provider before you trust an agent.
+- The code sandbox and the file tools reduce accidents. They are not a security boundary for untrusted users, so use containers for that.
+- Models behave differently across providers. Small local models follow tool calling instructions less reliably than hosted ones.
 
 ## Contributing
 
@@ -124,4 +124,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go through [SECURITY.md]
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
