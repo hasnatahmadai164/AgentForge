@@ -33,7 +33,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-mcp = ["mcp>=1.2", "langchain-mcp-adapters>=0.1"]
+mcp = ["mcp>=2.3.0", "langchain-mcp-adapters>=0.1"]
 chroma = ["chromadb>=0.5", "langchain-chroma>=0.1"]
 graph = ["networkx>=3.2"]
 schedule = ["apscheduler>=3.10,<4"]
